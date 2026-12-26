@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حاسبة الرسملة" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>حاسبة رسملة العقارات | مجموعة النور الاستشارية</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --emerald: #059669;
+      --emerald-light: #10b981;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald:hover { background: #047857; }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover { background: #1e293b; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .badge {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Layout Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+      body { padding-bottom: 24px; }
+      .mobile-sticky-bar { display: none !important; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field input[type="number"],
+    .field input[type="text"],
+    .field input[type="date"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .slider-row input[type="number"] {
+      width: 82px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    /* KPI Hero & Grid */
+    .kpi-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #162a45 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+
+    .kpi-hero-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-hero-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .kpi-hero-sub {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-box .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-box .value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .kpi-box.highlight {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .kpi-box.highlight .value {
+      color: var(--emerald);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.active-row {
+      background: var(--emerald-bg);
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .best-cell {
+      background: var(--emerald-bg);
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    /* Actions bar */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Bar Chart for DCF */
+    .chart-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 180px;
+      padding: 16px 12px 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-val {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 56px;
+      background: linear-gradient(180deg, var(--emerald-light), var(--emerald));
+      border-radius: 8px 8px 2px 2px;
+      min-height: 12px;
+      transition: height 0.3s ease;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Collapsible */
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Mobile sticky summary bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
+      z-index: 45;
+    }
+
+    .mobile-sticky-bar .ms-label {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    .mobile-sticky-bar .ms-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .modal-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .modal-box p, .modal-box li {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .modal-box ol {
+      padding-right: 20px;
+      margin-bottom: 14px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Print Report Layout */
+    #print-report { display: none; }
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        color: #000 !important;
+      }
+      .app-header, .container, .mobile-sticky-bar, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      #print-report {
+        display: block !important;
+        padding: 24px;
+        direction: rtl;
+        font-family: Tahoma, Arial, sans-serif;
+      }
+      .pr-header {
+        border-bottom: 3px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .pr-title { font-size: 20px; font-weight: 800; color: #0f172a; }
+      .pr-sub { font-size: 13px; color: #475569; }
+      .pr-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 13px;
+      }
+      .pr-kpi {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .pr-kpi-item {
+        border: 1px solid #cbd5e1;
+        padding: 10px;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+      .pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+        font-size: 12px;
+      }
+      .pr-table th, .pr-table td {
+        border: 1px solid #cbd5e1;
+        padding: 8px;
+        text-align: right;
+      }
+      .pr-table th { background: #0f172a; color: #fff; }
+      .pr-sign {
+        margin-top: 32px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>حاسبة رسملة العقارات</h1>
+          <p>مجموعة النور الاستشارية • أداة التقييم العقاري الاحترافية</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-glass btn-sm" id="toggleNumeralsBtn" type="button" title="تبديل شكل الأرقام">
+          الأرقام: <span id="numeralBadge">123</span>
+        </button>
+        <button class="btn btn-emerald btn-sm" id="installBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          تثبيت التطبيق
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tabs -->
+    <nav class="tabs-bar" aria-label="أقسام التطبيق">
+      <button class="tab-btn active" data-tab="calc" type="button">الحاسبة</button>
+      <button class="tab-btn" data-tab="dcf" type="button">التدفقات النقدية DCF</button>
+      <button class="tab-btn" data-tab="history" type="button">
+        السجل والمقارنة <span class="badge" id="historyCount">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: CALCULATOR -->
+    <section id="tab-calc" class="tab-panel active">
+      <!-- Report Metadata Collapsible -->
+      <div class="card">
+        <details>
+          <summary>
+            <span>بيانات التقرير والعقار (اختياري للتصدير والحفظ)</span>
+            <span style="font-size:0.78rem; color:var(--emerald);">اضغط للفتح / الإغلاق ▾</span>
+          </summary>
+          <div class="form-grid form-grid-3">
+            <div class="field">
+              <label for="metaOffice">اسم المكتب / الشركة</label>
+              <input type="text" id="metaOffice" value="مجموعة النور الاستشارية" />
+            </div>
+            <div class="field">
+              <label for="metaAppraiser">اسم خبير التقييم</label>
+              <input type="text" id="metaAppraiser" value="يوسف عبد الشكور" />
+            </div>
+            <div class="field">
+              <label for="metaClient">اسم العميل (اختياري)</label>
+              <input type="text" id="metaClient" placeholder="مثال: شركة / أ. فلان" />
+            </div>
+            <div class="field">
+              <label for="metaType">نوع العقار</label>
+              <select id="metaType">
+                <option value="محل تجاري">محل تجاري</option>
+                <option value="مكتب إداري">مكتب إداري</option>
+                <option value="وحدة سكنية">وحدة سكنية</option>
+                <option value="مصنع / مخزن">مصنع / مخزن</option>
+                <option value="مبنى كامل">مبنى كامل</option>
+                <option value="أرض استثمارية">أرض استثمارية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="metaLocation">الموقع / العنوان</label>
+              <input type="text" id="metaLocation" placeholder="مثال: المعادي / مدينة نصر / الشاطبي" />
+            </div>
+            <div class="field">
+              <label for="metaDate">تاريخ التقييم</label>
+              <input type="date" id="metaDate" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="metaNotes">ملاحظات المعاينة الميدانية</label>
+            <textarea id="metaNotes" rows="2" placeholder="الواجهة، المرافق، حالة التشطيب، عقد الإيجار..."></textarea>
+          </div>
+        </details>
+      </div>
+
+      <div class="grid-2">
+        <!-- Inputs Column -->
+        <div class="card">
+          <div class="card-title">
+            <div class="card-title-left">مدخلات التقييم بالرسملة</div>
+            <button class="btn btn-outline btn-sm" id="resetBtn" type="button">إعادة ضبط</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>طريقة إدخال الإيجار</label>
+              <div class="segmented">
+                <button class="seg-btn active" type="button" data-rent-mode="sqm">إيجار المتر المربع</button>
+                <button class="seg-btn" type="button" data-rent-mode="total">إجمالي إيجار الوحدة</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>دورية الإيجار</label>
+              <div class="segmented">
+                <button class="seg-btn active" type="button" data-period="monthly">شهري</button>
+                <button class="seg-btn" type="button" data-period="annual">سنوي</button>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="rentInput" id="rentInputLabel">إيجار المتر (جنيه / شهر)</label>
+                <input type="number" id="rentInput" min="0" step="10" value="560" />
+              </div>
+              <div class="field">
+                <label for="areaInput">المساحة (م²)</label>
+                <input type="number" id="areaInput" min="1" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="expenseNum">نسبة المصروفات التشغيلية والفراغات (%)</label>
+              <div class="slider-row">
+                <input type="range" id="expenseRange" min="0" max="50" step="0.5" value="0" />
+                <input type="number" id="expenseNum" min="0" max="80" step="0.5" value="0" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="capNum">معدل الرسملة (Cap Rate %)</label>
+              <div class="slider-row">
+                <input type="range" id="capRange" min="3" max="15" step="0.25" value="7" />
+                <input type="number" id="capNum" min="1" max="30" step="0.1" value="7" />
+              </div>
+              <div class="presets" id="capPresets">
+                <button type="button" class="preset-btn" data-cap="5">5%</button>
+                <button type="button" class="preset-btn" data-cap="6">6%</button>
+                <button type="button" class="preset-btn active" data-cap="7">7%</button>
+                <button type="button" class="preset-btn" data-cap="8">8%</button>
+                <button type="button" class="preset-btn" data-cap="9">9%</button>
+                <button type="button" class="preset-btn" data-cap="10">10%</button>
+                <button type="button" class="preset-btn" data-cap="12">12%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-row" style="margin-top:18px;">
+            <button class="btn btn-emerald" id="saveHistoryBtn" type="button" style="flex:1;">
+              حفظ التقييم في السجل
+            </button>
+            <button class="btn btn-outline" id="copySummaryBtn" type="button">
+              نسخ الملخص
+            </button>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn btn-navy" id="exportPdfBtn" type="button" style="flex:1;">
+              تصدير تقرير PDF / طباعة
+            </button>
+            <button class="btn btn-outline" id="exportWordBtn" type="button" style="flex:1;">
+              تصدير تقرير Word (.doc)
+            </button>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:0.82rem; font-weight:700; color:#334155; cursor:pointer;">
+            <input type="checkbox" id="includeDcfInReport" style="width:16px; height:16px; accent-color:var(--emerald);" />
+            تضمين تحليل التدفقات النقدية (DCF) في التقرير المصدّر
+          </label>
+        </div>
+
+        <!-- Outputs Column -->
+        <div>
+          <div class="kpi-hero">
+            <div class="kpi-hero-label">القيمة السوقية المقدرة للعقار</div>
+            <div class="kpi-hero-value" id="outTotalValue">0 ج.م</div>
+            <div class="kpi-hero-sub">
+              <span>سعر المتر: <strong id="outSqmValue">0 ج.م</strong></span>
+              <span>•</span>
+              <span>فترة الاسترداد: <strong id="outPayback">0 سنة</strong></span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box highlight">
+              <div class="label">صافي الدخل التشغيلي السنوي (NOI)</div>
+              <div class="value" id="outNoi">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">إجمالي الإيجار السنوي</div>
+              <div class="value" id="outGrossAnnual">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">المصروفات والفراغات السنوية</div>
+              <div class="value" id="outExpenses">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">إيجار المتر السنوي (صافي)</div>
+              <div class="value" id="outSqmAnnual">0 ج.م</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <div class="card-title-left">جدول الحساسية لمعدل الرسملة (5% – 12%)</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>معدل الرسملة</th>
+                    <th>القيمة الإجمالية</th>
+                    <th>سعر المتر</th>
+                    <th>فترة الاسترداد</th>
+                  </tr>
+                </thead>
+                <tbody id="sensitivityBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DCF -->
+    <section id="tab-dcf" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <div class="card-title-left">افتراضات التدفقات النقدية المخصومة (DCF)</div>
+            <button class="btn btn-outline btn-sm" id="syncExitCapBtn" type="button">مطابقة معدل الخروج</button>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label>فترة الدراسة</label>
+              <div class="segmented">
+                <button class="seg-btn active" type="button" data-horizon="3">3 سنوات</button>
+                <button class="seg-btn" type="button" data-horizon="5">5 سنوات</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="dcfGrowth">الزيادة السنوية للإيجار (%)</label>
+              <input type="number" id="dcfGrowth" min="0" max="50" step="0.5" value="10" />
+            </div>
+            <div class="field">
+              <label for="dcfDiscount">معدل الخصم (%)</label>
+              <input type="number" id="dcfDiscount" min="1" max="50" step="0.5" value="18" />
+            </div>
+            <div class="field">
+              <label for="dcfExitCap">معدل رسملة الخروج (%)</label>
+              <input type="number" id="dcfExitCap" min="1" max="30" step="0.25" value="7" />
+            </div>
+          </div>
+          <p style="margin-top:12px; font-size:0.8rem; color:var(--muted);">
+            يتم سحب إجمالي الإيجار السنوي ونسبة المصروفات تلقائياً من تبويب <strong>الحاسبة</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <div class="card-title-left">نتائج تحليل DCF</div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box highlight">
+              <div class="label">إجمالي القيمة الحالية (DCF)</div>
+              <div class="value" id="dcfTotalPv">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">سعر المتر (DCF)</div>
+              <div class="value" id="dcfSqmPv">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">القيمة الحالية للتدفقات</div>
+              <div class="value" id="dcfCfPv">0 ج.م</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">القيمة الحالية للخروج (Terminal)</div>
+              <div class="value" id="dcfTermPv">0 ج.م</div>
+            </div>
+          </div>
+
+          <div class="chart-box" id="dcfChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-left">جدول التدفقات النقدية المتوقعة</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>السنة</th>
+                <th>الإيجار الإجمالي</th>
+                <th>صافي الدخل (NOI)</th>
+                <th>معامل الخصم</th>
+                <th>القيمة الحالية (PV)</th>
+              </tr>
+            </thead>
+            <tbody id="dcfTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY & COMPARISON -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-left">سجل التقييمات المحفوظة</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="exportCsvBtn" type="button">تصدير Excel (CSV)</button>
+            <button class="btn btn-danger btn-sm" id="clearHistoryBtn" type="button">مسح السجل</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <input type="text" id="historySearch" placeholder="ابحث بالموقع، نوع العقار، أو اسم العميل..." />
+        </div>
+
+        <div id="historyContainer"></div>
+      </div>
+
+      <div class="card" id="compareCard" style="display:none;">
+        <div class="card-title">
+          <div class="card-title-left">مقارنة التقييمات المحددة (حتى 4 عقارات)</div>
+        </div>
+        <div class="table-wrap" id="compareTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Summary -->
+  <div class="mobile-sticky-bar">
+    <div>
+      <div class="ms-label">القيمة الإجمالية المقدرة</div>
+      <div class="ms-val" id="msTotal">0 ج.م</div>
+    </div>
+    <div style="text-align:left;">
+      <div class="ms-label">سعر المتر</div>
+      <div class="ms-val" id="msSqm" style="color:#fff;">0 ج.م</div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <!-- Install Modal -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal-box">
+      <h3>تثبيت الحاسبة على الموبايل</h3>
+      <ol>
+        <li>افتح الصفحة من متصفح <strong>Google Chrome</strong>.</li>
+        <li>اضغط على علامة التلات نقط فوق (<strong>⋮</strong>).</li>
+        <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home screen)</strong> أو <strong>تثبيت التطبيق</strong>.</li>
+      </ol>
+      <p>بعد التثبيت هتفتح الحاسبة بملء الشاشة زي أي تطبيق طبيعي وتشتغل <strong>أوفلاين</strong> بالكامل.</p>
+      <button class="btn btn-navy" id="closeInstallModal" type="button" style="width:100%;">حسناً</button>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Modal -->
+  <div class="modal-backdrop" id="confirmClearModal">
+    <div class="modal-box">
+      <h3>تأكيد مسح السجل بالكامل</h3>
+      <p>هل أنت متأكد من حذف جميع التقييمات المحفوظة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      <div class="actions-row">
+        <button class="btn btn-danger" id="confirmClearYes" type="button" style="flex:1;">نعم، امسح الكل</button>
+        <button class="btn btn-outline" id="confirmClearNo" type="button" style="flex:1;">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Report -->
+  <div id="print-report"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cap_rate_app_state_v2';
+      const HISTORY_KEY = 'cap_rate_app_history_v2';
+
+      let state = {
+        rentMode: 'sqm',
+        period: 'monthly',
+        rent: 560,
+        area: 100,
+        expensePct: 0,
+        capRate: 7,
+        easternNumerals: false,
+        includeDcf: false,
+        dcfHorizon: 3,
+        dcfGrowth: 10,
+        dcfDiscount: 18,
+        dcfExitCap: 7,
+        meta: {
+          office: 'مجموعة النور الاستشارية',
+          appraiser: 'يوسف عبد الشكور',
+          client: '',
+          type: 'محل تجاري',
+          location: '',
+          date: new Date().toISOString().slice(0, 10),
+          notes: ''
+        }
+      };
+
+      let history = [];
+      let selectedCompareIds = [];
+      let deferredPrompt = null;
+
+      // Helpers
+      function toEastern(str) {
+        return String(str).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      }
+
+      function fmtNum(num, decimals = 0) {
+        const val = isFinite(num) ? num : 0;
+        const formatted = val.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+        return state.easternNumerals ? toEastern(formatted) : formatted;
+      }
+
+      function fmtMoney(num) {
+        return fmtNum(Math.round(num), 0) + ' ج.م';
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function loadStorage() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = Object.assign({}, state, parsed, {
+              meta: Object.assign({}, state.meta, parsed.meta || {})
+            });
+          }
+          const savedH = localStorage.getItem(HISTORY_KEY);
+          if (savedH) history = JSON.parse(savedH) || [];
+        } catch (e) {}
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+        } catch (e) {}
+      }
+
+      function calcCore() {
+        const rent = Math.max(0, parseFloat(state.rent) || 0);
+        const area = Math.max(1, parseFloat(state.area) || 1);
+        const expPct = Math.min(99, Math.max(0, parseFloat(state.expensePct) || 0));
+        const cap = Math.max(0.1, parseFloat(state.capRate) || 7);
+
+        const monthlyTotal = state.rentMode === 'sqm'
+          ? (state.period === 'monthly' ? rent * area : (rent * area) / 12)
+          : (state.period === 'monthly' ? rent : rent / 12);
+
+        const grossAnnual = monthlyTotal * 12;
+        const expenses = grossAnnual * (expPct / 100);
+        const noi = grossAnnual - expenses;
+        const totalValue = noi / (cap / 100);
+        const sqmValue = totalValue / area;
+        const payback = cap > 0 ? 100 / cap : 0;
+
+        return { rent, area, expPct, cap, grossAnnual, expenses, noi, totalValue, sqmValue, payback, sqmAnnualNoi: noi / area };
+      }
+
+      function calcDcf(core) {
+        const years = state.dcfHorizon === 5 ? 5 : 3;
+        const g = (parseFloat(state.dcfGrowth) || 0) / 100;
+        const d = (parseFloat(state.dcfDiscount) || 18) / 100;
+        const exitCap = Math.max(0.005, (parseFloat(state.dcfExitCap) || core.cap) / 100);
+
+        let rows = [];
+        let sumCfPv = 0;
+        for (let y = 1; y <= years; y++) {
+          const grossY = core.grossAnnual * Math.pow(1 + g, y - 1);
+          const noiY = grossY * (1 - core.expPct / 100);
+          const df = 1 / Math.pow(1 + d, y);
+          const pv = noiY * df;
+          sumCfPv += pv;
+          rows.push({ year: y, grossY, noiY, df, pv });
+        }
+
+        const nextNoi = core.noi * Math.pow(1 + g, years);
+        const terminalVal = nextNoi / exitCap;
+        const terminalPv = terminalVal / Math.pow(1 + d, years);
+        const totalPv = sumCfPv + terminalPv;
+
+        return { years, g: g * 100, d: d * 100, exitCap: exitCap * 100, rows, sumCfPv, terminalVal, terminalPv, totalPv, sqmPv: totalPv / core.area };
+      }
+
+      function render() {
+        const c = calcCore();
+        const dcf = calcDcf(c);
+
+        // Update numeral badge
+        document.getElementById('numeralBadge').textContent = state.easternNumerals ? '١٢٣' : '123';
+
+        // Update rent label
+        const lbl = document.getElementById('rentInputLabel');
+        if (state.rentMode === 'sqm') {
+          lbl.textContent = state.period === 'monthly' ? 'إيجار المتر (جنيه / شهر)' : 'إيجار المتر (جنيه / سنة)';
+        } else {
+          lbl.textContent = state.period === 'monthly' ? 'إجمالي الإيجار (جنيه / شهر)' : 'إجمالي الإيجار (جنيه / سنة)';
+        }
+
+        // KPIs
+        document.getElementById('outTotalValue').textContent = fmtMoney(c.totalValue);
+        document.getElementById('outSqmValue').textContent = fmtMoney(c.sqmValue);
+        document.getElementById('outPayback').textContent = fmtNum(c.payback, 1) + ' سنة';
+        document.getElementById('outNoi').textContent = fmtMoney(c.noi);
+        document.getElementById('outGrossAnnual').textContent = fmtMoney(c.grossAnnual);
+        document.getElementById('outExpenses').textContent = fmtMoney(c.expenses);
+        document.getElementById('outSqmAnnual').textContent = fmtMoney(c.sqmAnnualNoi);
+
+        // Mobile sticky bar
+        document.getElementById('msTotal').textContent = fmtMoney(c.totalValue);
+        document.getElementById('msSqm').textContent = fmtMoney(c.sqmValue);
+
+        // Sensitivity table
+        const rates = [5, 6, 7, 8, 9, 10, 12];
+        const sb = document.getElementById('sensitivityBody');
+        sb.innerHTML = rates.map(r => {
+          const tv = c.noi / (r / 100);
+          const sv = tv / c.area;
+          const pb = 100 / r;
+          const isActive = Math.abs(r - c.cap) < 0.01;
+          return `<tr class="${isActive ? 'active-row' : ''}">
+            <td>${fmtNum(r, 0)}%</td>
+            <td>${fmtMoney(tv)}</td>
+            <td>${fmtMoney(sv)}</td>
+            <td>${fmtNum(pb, 1)} سنة</td>
+          </tr>`;
+        }).join('');
+
+        // Preset buttons active state
+        document.querySelectorAll('#capPresets .preset-btn').forEach(btn => {
+          btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.cap) - c.cap) < 0.01);
+        });
+
+        // DCF Outputs
+        document.getElementById('dcfTotalPv').textContent = fmtMoney(dcf.totalPv);
+        document.getElementById('dcfSqmPv').textContent = fmtMoney(dcf.sqmPv);
+        document.getElementById('dcfCfPv').textContent = fmtMoney(dcf.sumCfPv);
+        document.getElementById('dcfTermPv').textContent = fmtMoney(dcf.terminalPv);
+
+        document.getElementById('dcfTableBody').innerHTML = dcf.rows.map(row => `
+          <tr>
+            <td>السنة ${fmtNum(row.year)}</td>
+            <td>${fmtMoney(row.grossY)}</td>
+            <td>${fmtMoney(row.noiY)}</td>
+            <td>${fmtNum(row.df, 3)}</td>
+            <td>${fmtMoney(row.pv)}</td>
+          </tr>
+        `).join('') + `<tr class="active-row">
+          <td colspan="2">القيمة النهائية للخروج (سنة ${fmtNum(dcf.years)})</td>
+          <td>${fmtMoney(dcf.terminalVal)}</td>
+          <td>${fmtNum(1 / Math.pow(1 + dcf.d / 100, dcf.years), 3)}</td>
+          <td>${fmtMoney(dcf.terminalPv)}</td>
+        </tr>`;
+
+        // DCF Chart
+        const maxNoi = Math.max(...dcf.rows.map(r => r.noiY), 1);
+        document.getElementById('dcfChart').innerHTML = dcf.rows.map(r => {
+          const h = Math.max(12, Math.round((r.noiY / maxNoi) * 100));
+          return `<div class="bar-col">
+            <div class="bar-val">${fmtNum(Math.round(r.noiY / 1000))} ألف</div>
+            <div class="bar-fill" style="height:${h}%"></div>
+            <div class="bar-label">سنة ${fmtNum(r.year)}</div>
+          </div>`;
+        }).join('');
+
+        // History Badge
+        document.getElementById('historyCount').textContent = fmtNum(history.length);
+        renderHistory();
+        saveStorage();
+      }
+
+      function renderHistory() {
+        const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+        const filtered = history.filter(item => {
+          if (!q) return true;
+          return [item.location, item.type, item.client, item.date].join(' ').toLowerCase().includes(q);
+        });
+
+        const cont = document.getElementById('historyContainer');
+        if (filtered.length === 0) {
+          cont.innerHTML = `<div class="empty-state">لا توجد تقييمات محفوظة حالياً. اضغط <strong>"حفظ التقييم في السجل"</strong> من تبويب الحاسبة.</div>`;
+        } else {
+          cont.innerHTML = `<div class="table-wrap"><table>
+            <thead>
+              <tr>
+                <th>مقارنة</th>
+                <th>النوع / الموقع</th>
+                <th>المساحة</th>
+                <th>معدل الرسملة</th>
+                <th>سعر المتر</th>
+                <th>القيمة الإجمالية</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(item => `
+                <tr>
+                  <td><input type="checkbox" class="cmp-chk" data-id="${item.id}" ${selectedCompareIds.includes(item.id) ? 'checked' : ''} /></td>
+                  <td><strong>${item.type || '-'}</strong><br><span style="color:#64748b;font-size:0.75rem;">${item.location || 'بدون عنوان'} • ${item.date || ''}</span></td>
+                  <td>${fmtNum(item.area)} م²</td>
+                  <td>${fmtNum(item.capRate, 1)}%</td>
+                  <td>${fmtMoney(item.sqmValue)}</td>
+                  <td><strong>${fmtMoney(item.totalValue)}</strong></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm load-item-btn" data-id="${item.id}" type="button">تحميل</button>
+                    <button class="btn btn-danger btn-sm del-item-btn" data-id="${item.id}" type="button">حذف</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table></div>`;
+        }
+
+        // Bind history events
+        cont.querySelectorAll('.load-item-btn').forEach(btn => {
+          btn.onclick = () => {
+            const found = history.find(x => x.id === btn.dataset.id);
+            if (!found) return;
+            state.rentMode = found.rentMode;
+            state.period = found.period;
+            state.rent = found.rent;
+            state.area = found.area;
+            state.expensePct = found.expensePct;
+            state.capRate = found.capRate;
+            state.meta.type = found.type;
+            state.meta.location = found.location;
+            state.meta.client = found.client;
+            state.meta.date = found.date;
+            state.meta.notes = found.notes;
+            syncInputsFromState();
+            render();
+            switchTab('calc');
+            showToast('تم تحميل التقييم في الحاسبة');
+          };
+        });
+
+        cont.querySelectorAll('.del-item-btn').forEach(btn => {
+          btn.onclick = () => {
+            history = history.filter(x => x.id !== btn.dataset.id);
+            selectedCompareIds = selectedCompareIds.filter(id => id !== btn.dataset.id);
+            render();
+            showToast('تم حذف التقييم');
+          };
+        });
+
+        cont.querySelectorAll('.cmp-chk').forEach(chk => {
+          chk.onchange = () => {
+            const id = chk.dataset.id;
+            if (chk.checked) {
+              if (selectedCompareIds.length >= 4) {
+                chk.checked = false;
+                showToast('يمكن مقارنة 4 عقارات كحد أقصى');
+                return;
+              }
+              selectedCompareIds.push(id);
+            } else {
+              selectedCompareIds = selectedCompareIds.filter(x => x !== id);
+            }
+            renderCompare();
+          };
+        });
+
+        renderCompare();
+      }
+
+      function renderCompare() {
+        const items = history.filter(x => selectedCompareIds.includes(x.id));
+        const card = document.getElementById('compareCard');
+        if (items.length < 2) {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'block';
+        const maxSqm = Math.max(...items.map(i => i.sqmValue));
+        const minCap = Math.min(...items.map(i => i.capRate));
+
+        document.getElementById('compareTableWrap').innerHTML = `<table>
+          <thead>
+            <tr>
+              <th>البند</th>
+              ${items.map(i => `<th>${i.type}<br><span style="font-weight:400;font-size:0.74rem;color:#64748b;">${i.location || '-'}</span></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>المساحة</td>${items.map(i => `<td>${fmtNum(i.area)} م²</td>`).join('')}</tr>
+            <tr><td>صافي الدخل السنوي (NOI)</td>${items.map(i => `<td>${fmtMoney(i.noi)}</td>`).join('')}</tr>
+            <tr><td>معدل الرسملة</td>${items.map(i => `<td class="${i.capRate === minCap ? 'best-cell' : ''}">${fmtNum(i.capRate, 1)}%</td>`).join('')}</tr>
+            <tr><td>سعر المتر</td>${items.map(i => `<td class="${i.sqmValue === maxSqm ? 'best-cell' : ''}">${fmtMoney(i.sqmValue)}</td>`).join('')}</tr>
+            <tr><td>القيمة الإجمالية</td>${items.map(i => `<td><strong>${fmtMoney(i.totalValue)}</strong></td>`).join('')}</tr>
+          </tbody>
+        </table>`;
+      }
+
+      function buildReportHtml(forWord = false) {
+        const c = calcCore();
+        const dcf = calcDcf(c);
+        const rates = [5, 6, 7, 8, 9, 10, 12];
+        const sensRows = rates.map(r => {
+          const tv = c.noi / (r / 100);
+          const sv = tv / c.area;
+          const pb = 100 / r;
+          const bg = Math.abs(r - c.cap) < 0.01 ? 'background:#ecfdf5;font-weight:bold;' : '';
+          return `<tr style="${bg}">
+            <td style="border:1px solid #cbd5e1;padding:7px;">${fmtNum(r)}%</td>
+            <td style="border:1px solid #cbd5e1;padding:7px;">${fmtMoney(tv)}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px;">${fmtMoney(sv)}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px;">${fmtNum(pb, 1)} سنة</td>
+          </tr>`;
+        }).join('');
+
+        const dcfSection = state.includeDcf ? `
+          <h3 style="color:#0f172a;margin:18px 0 8px;">ثالثاً: ملخص تحليل التدفقات النقدية المخصومة (DCF)</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;">
+            <tr>
+              <th style="border:1px solid #cbd5e1;padding:7px;background:#0f172a;color:#fff;">فترة الدراسة</th>
+              <th style="border:1px solid #cbd5e1;padding:7px;background:#0f172a;color:#fff;">الزيادة السنوية</th>
+              <th style="border:1px solid #cbd5e1;padding:7px;background:#0f172a;color:#fff;">معدل الخصم</th>
+              <th style="border:1px solid #cbd5e1;padding:7px;background:#0f172a;color:#fff;">القيمة الحالية (DCF)</th>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1;padding:7px;">${fmtNum(dcf.years)} سنوات</td>
+              <td style="border:1px solid #cbd5e1;padding:7px;">${fmtNum(dcf.g, 1)}%</td>
+              <td style="border:1px solid #cbd5e1;padding:7px;">${fmtNum(dcf.d, 1)}%</td>
+              <td style="border:1px solid #cbd5e1;padding:7px;font-weight:bold;">${fmtMoney(dcf.totalPv)}</td>
+            </tr>
+          </table>
+        ` : '';
+
+        return `
+          <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;color:#0f172a;line-height:1.6;">
+            <div style="border-bottom:3px solid #0f172a;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <div style="font-size:20px;font-weight:bold;">تقرير تقييم عقاري بأسلوب الرسملة</div>
+                <div style="font-size:13px;color:#475569;">${state.meta.office || 'مجموعة النور الاستشارية'}</div>
+              </div>
+              <div style="font-size:12px;color:#475569;">تاريخ التقييم: ${state.meta.date || '-'}</div>
+            </div>
+
+            <h3 style="color:#0f172a;margin:10px 0 8px;">أولاً: بيانات العقار والعميل</h3>
+            <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;">
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:7px;background:#f8fafc;width:25%;"><strong>نوع العقار</strong></td>
+                <td style="border:1px solid #cbd5e1;padding:7px;width:25%;">${state.meta.type || '-'}</td>
+                <td style="border:1px solid #cbd5e1;padding:7px;background:#f8fafc;width:25%;"><strong>المساحة</strong></td>
+                <td style="border:1px solid #cbd5e1;padding:7px;width:25%;">${fmtNum(c.area)} م²</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:7px;background:#f8fafc;"><strong>الموقع / العنوان</strong></td>
+                <td style="border:1px solid #cbd5e1;padding:7px;">${state.meta.location || '-'}</td>
+                <td style="border:1px solid #cbd5e1;padding:7px;background:#f8fafc;"><strong>العميل</strong></td>
+                <td style="border:1px solid #cbd5e1;padding:7px;">${state.meta.client || '-'}</td>
+              </tr>
+            </table>
+
+            <h3 style="color:#0f172a;margin:10px 0 8px;">ثانياً: ملخص نتائج التقييم</h3>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+              <tr>
+                <th style="border:1px solid #cbd5e1;padding:8px;background:#0f172a;color:#fff;">القيمة السوقية المقدرة</th>
+                <th style="border:1px solid #cbd5e1;padding:8px;background:#0f172a;color:#fff;">سعر المتر المربع</th>
+                <th style="border:1px solid #cbd5e1;padding:8px;background:#0f172a;color:#fff;">صافي الدخل السنوي (NOI)</th>
+                <th style="border:1px solid #cbd5e1;padding:8px;background:#0f172a;color:#fff;">معدل الرسملة</th>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:9px;font-weight:bold;color:#059669;">${fmtMoney(c.totalValue)}</td>
+                <td style="border:1px solid #cbd5e1;padding:9px;font-weight:bold;">${fmtMoney(c.sqmValue)}</td>
+                <td style="border:1px solid #cbd5e1;padding:9px;">${fmtMoney(c.noi)}</td>
+                <td style="border:1px solid #cbd5e1;padding:9px;">${fmtNum(c.cap, 1)}%</td>
+              </tr>
+            </table>
+
+            <h4 style="color:#0f172a;margin:10px 0 6px;">جدول الحساسية لمعدل الرسملة (5% – 12%)</h4>
+            <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;">
+              <thead>
+                <tr>
+                  <th style="border:1px solid #cbd5e1;padding:7px;background:#f1f5f9;">معدل الرسملة</th>
+                  <th style="border:1px solid #cbd5e1;padding:7px;background:#f1f5f9;">القيمة الإجمالية</th>
+                  <th style="border:1px solid #cbd5e1;padding:7px;background:#f1f5f9;">سعر المتر</th>
+                  <th style="border:1px solid #cbd5e1;padding:7px;background:#f1f5f9;">فترة الاسترداد</th>
+                </tr>
+              </thead>
+              <tbody>${sensRows}</tbody>
+            </table>
+
+            ${dcfSection}
+
+            ${state.meta.notes ? `<div style="margin-top:12px;padding:10px;border:1px solid #cbd5e1;background:#f8fafc;font-size:12px;"><strong>ملاحظات المعاينة:</strong> ${state.meta.notes}</div>` : ''}
+
+            <div style="margin-top:32px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold;">
+              <div>خبير التقييم: ${state.meta.appraiser || 'يوسف عبد الشكور'}</div>
+              <div>التوقيع والختم: __________________</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function syncInputsFromState() {
+        document.getElementById('rentInput').value = state.rent;
+        document.getElementById('areaInput').value = state.area;
+        document.getElementById('expenseRange').value = state.expensePct;
+        document.getElementById('expenseNum').value = state.expensePct;
+        document.getElementById('capRange').value = state.capRate;
+        document.getElementById('capNum').value = state.capRate;
+        document.getElementById('includeDcfInReport').checked = !!state.includeDcf;
+
+        document.getElementById('dcfGrowth').value = state.dcfGrowth;
+        document.getElementById('dcfDiscount').value = state.dcfDiscount;
+        document.getElementById('dcfExitCap').value = state.dcfExitCap;
+
+        document.getElementById('metaOffice').value = state.meta.office;
+        document.getElementById('metaAppraiser').value = state.meta.appraiser;
+        document.getElementById('metaClient').value = state.meta.client;
+        document.getElementById('metaType').value = state.meta.type;
+        document.getElementById('metaLocation').value = state.meta.location;
+        document.getElementById('metaDate').value = state.meta.date;
+        document.getElementById('metaNotes').value = state.meta.notes;
+
+        document.querySelectorAll('[data-rent-mode]').forEach(b => b.classList.toggle('active', b.dataset.rentMode === state.rentMode));
+        document.querySelectorAll('[data-period]').forEach(b => b.classList.toggle('active', b.dataset.period === state.period));
+        document.querySelectorAll('[data-horizon]').forEach(b => b.classList.toggle('active', Number(b.dataset.horizon) === state.dcfHorizon));
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+      }
+
+      // Bind UI Events
+      loadStorage();
+      syncInputsFromState();
+      render();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      document.querySelectorAll('[data-rent-mode]').forEach(btn => {
+        btn.onclick = () => {
+          state.rentMode = btn.dataset.rentMode;
+          syncInputsFromState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-period]').forEach(btn => {
+        btn.onclick = () => {
+          state.period = btn.dataset.period;
+          syncInputsFromState();
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-horizon]').forEach(btn => {
+        btn.onclick = () => {
+          state.dcfHorizon = Number(btn.dataset.horizon);
+          syncInputsFromState();
+          render();
+        };
+      });
+
+      document.getElementById('rentInput').oninput = e => { state.rent = e.target.value; render(); };
+      document.getElementById('areaInput').oninput = e => { state.area = e.target.value; render(); };
+
+      document.getElementById('expenseRange').oninput = e => {
+        state.expensePct = e.target.value;
+        document.getElementById('expenseNum').value = e.target.value;
+        render();
+      };
+      document.getElementById('expenseNum').oninput = e => {
+        state.expensePct = e.target.value;
+        document.getElementById('expenseRange').value = Math.min(50, Math.max(0, e.target.value || 0));
+        render();
+      };
+
+      document.getElementById('capRange').oninput = e => {
+        state.capRate = e.target.value;
+        document.getElementById('capNum').value = e.target.value;
+        render();
+      };
+      document.getElementById('capNum').oninput = e => {
+        state.capRate = e.target.value;
+        document.getElementById('capRange').value = Math.min(15, Math.max(3, e.target.value || 7));
+        render();
+      };
+
+      document.querySelectorAll('#capPresets .preset-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.capRate = Number(btn.dataset.cap);
+          document.getElementById('capRange').value = state.capRate;
+          document.getElementById('capNum').value = state.capRate;
+          render();
+        };
+      });
+
+      document.getElementById('dcfGrowth').oninput = e => { state.dcfGrowth = e.target.value; render(); };
+      document.getElementById('dcfDiscount').oninput = e => { state.dcfDiscount = e.target.value; render(); };
+      document.getElementById('dcfExitCap').oninput = e => { state.dcfExitCap = e.target.value; render(); };
+      document.getElementById('syncExitCapBtn').onclick = () => {
+        state.dcfExitCap = state.capRate;
+        document.getElementById('dcfExitCap').value = state.capRate;
+        render();
+        showToast('تمت مطابقة معدل الخروج مع معدل الرسملة');
+      };
+
+      document.getElementById('includeDcfInReport').onchange = e => { state.includeDcf = e.target.checked; saveStorage(); };
+
+      ['metaOffice', 'metaAppraiser', 'metaClient', 'metaType', 'metaLocation', 'metaDate', 'metaNotes'].forEach(id => {
+        const key = id.replace('meta', '').toLowerCase();
+        document.getElementById(id).oninput = e => { state.meta[key] = e.target.value; saveStorage(); };
+      });
+
+      document.getElementById('toggleNumeralsBtn').onclick = () => {
+        state.easternNumerals = !state.easternNumerals;
+        render();
+      };
+
+      document.getElementById('resetBtn').onclick = () => {
+        state.rentMode = 'sqm';
+        state.period = 'monthly';
+        state.rent = 560;
+        state.area = 100;
+        state.expensePct = 0;
+        state.capRate = 7;
+        syncInputsFromState();
+        render();
+        showToast('تمت إعادة ضبط المدخلات');
+      };
+
+      document.getElementById('saveHistoryBtn').onclick = () => {
+        const c = calcCore();
+        const entry = {
+          id: 'v_' + Date.now(),
+          rentMode: state.rentMode,
+          period: state.period,
+          rent: c.rent,
+          area: c.area,
+          expensePct: c.expPct,
+          capRate: c.cap,
+          noi: c.noi,
+          totalValue: c.totalValue,
+          sqmValue: c.sqmValue,
+          type: state.meta.type,
+          location: state.meta.location,
+          client: state.meta.client,
+          date: state.meta.date,
+          notes: state.meta.notes
+        };
+        history.unshift(entry);
+        render();
+        showToast('تم حفظ التقييم في السجل بنجاح');
+      };
+
+      document.getElementById('historySearch').oninput = renderHistory;
+
+      document.getElementById('copySummaryBtn').onclick = () => {
+        const c = calcCore();
+        const text = [
+          `تقييم عقاري بالرسملة (${state.meta.office || 'مجموعة النور الاستشارية'})`,
+          state.meta.location ? `الموقع: ${state.meta.location}` : '',
+          `نوع العقار: ${state.meta.type} | المساحة: ${fmtNum(c.area)} م²`,
+          `إجمالي الإيجار السنوي: ${fmtMoney(c.grossAnnual)}`,
+          `صافي الدخل التشغيلي (NOI): ${fmtMoney(c.noi)}`,
+          `معدل الرسملة: ${fmtNum(c.cap, 1)}%`,
+          `القيمة الإجمالية المقدرة: ${fmtMoney(c.totalValue)}`,
+          `سعر المتر المقدر: ${fmtMoney(c.sqmValue)}`,
+          `فترة الاسترداد: ${fmtNum(c.payback, 1)} سنة`
+        ].filter(Boolean).join('
+');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الملخص للحافظة'));
+        } else {
+          showToast('الملخص جاهز');
+        }
+      };
+
+      document.getElementById('exportPdfBtn').onclick = () => {
+        document.getElementById('print-report').innerHTML = buildReportHtml(false);
+        window.print();
+      };
+
+      document.getElementById('exportWordBtn').onclick = () => {
+        const docContent = `<!DOCTYPE html><html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير تقييم عقاري</title></head><body>${buildReportHtml(true)}</body></html>`;
+        const blob = new Blob(['﻿', docContent], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_تقييم_${state.meta.date || 'عقار'}.doc`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل تقرير Word (.doc)');
+      };
+
+      document.getElementById('exportCsvBtn').onclick = () => {
+        if (history.length === 0) { showToast('السجل فارغ'); return; }
+        const header = ['التاريخ', 'نوع العقار', 'الموقع', 'العميل', 'المساحة', 'معدل الرسملة %', 'صافي الدخل السنوي', 'سعر المتر', 'القيمة الإجمالية'];
+        const rows = history.map(i => [i.date, i.type, i.location, i.client, i.area, i.capRate, Math.round(i.noi), Math.round(i.sqmValue), Math.round(i.totalValue)]);
+        const csv = '﻿' + [header, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('
+');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'سجل_تقييمات_الرسملة.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير السجل بصيغة CSV');
+      };
+
+      document.getElementById('clearHistoryBtn').onclick = () => {
+        if (history.length === 0) return;
+        document.getElementById('confirmClearModal').classList.add('open');
+      };
+      document.getElementById('confirmClearNo').onclick = () => document.getElementById('confirmClearModal').classList.remove('open');
+      document.getElementById('confirmClearYes').onclick = () => {
+        history = [];
+        selectedCompareIds = [];
+        document.getElementById('confirmClearModal').classList.remove('open');
+        render();
+        showToast('تم مسح السجل بالكامل');
+      };
+
+      // PWA Install Prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      document.getElementById('installBtn').onclick = () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+        } else {
+          document.getElementById('installModal').classList.add('open');
+        }
+      };
+
+      document.getElementById('closeInstallModal').onclick = () => {
+        document.getElementById('installModal').classList.remove('open');
+      };
+    })();
+  </script>
+</body>
+</html>
